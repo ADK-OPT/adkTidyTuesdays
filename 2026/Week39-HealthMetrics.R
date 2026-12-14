@@ -57,3 +57,13 @@ health %>%
 
 #Do cities with more hospitals also have more pharmacies, or are the two resources unrelated?
 
+## Number of hospitals in 2024 by phramacies
+ggplot(health, aes(x=HL_FCL_HOS_2024,y=HL_FCL_PHA_2024))+
+  geom_point()
+cor(health$HL_FCL_HOS_2024,health$HL_FCL_PHA_2024, use = "complete.obs")
+cor.test(health$HL_FCL_HOS_2024,health$HL_FCL_PHA_2024)
+# Hospitals and Pharmacies appear to be related.
+
+## Number of hospitals and phramacies per capita 2025
+ggplot(health, aes(x=HL_FPC_HOS_2025,y=HL_FPC_PHA_2025))+
+  geom_point()
