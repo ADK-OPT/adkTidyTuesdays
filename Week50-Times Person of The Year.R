@@ -41,3 +41,5 @@ v1_under30 <- clean_table %>%
 
 v1_under30 %>% 
   filter(age_at_POTY <= 30)
+
+# this excludes Apollo 8 astronauts that were listed in one line. 
