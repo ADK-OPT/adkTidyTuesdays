@@ -38,5 +38,5 @@ v1_under30 <- clean_table %>%
   mutate(across(c(born,dead_current), as.numeric)) %>% 
   mutate(age = dead_current - born)
 
-
-
+v1_under30 %>% 
+  filter(age <= 30)
