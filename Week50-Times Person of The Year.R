@@ -27,3 +27,16 @@ clean_table %>%
 
 # Question 3
 ## How many were under 30 when named POTY?
+### Winners not  including group,idea, or object
+v1_under30 <- clean_table %>% 
+  filter(gender != "Group, idea or object") %>% 
+  mutate(lifetime = str_replace(lifetime,"Born ",replacement = "")) %>% 
+  separate_wider_delim(lifetime, 
+                     delim = "–", #hypven vs dash
+                     names = c("born", "dead_current"),too_few = "align_start") %>% 
+  mutate(dead_current = case_when(is.na(dead_current) ~ "2026", TRUE ~ dead_current)) %>%
+  mutate(across(c(born,dead_current), as.numeric)) %>% 
+  mutate(age = dead_current - born)
+
+
+
