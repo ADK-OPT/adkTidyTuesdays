@@ -36,7 +36,8 @@ v1_under30 <- clean_table %>%
                      names = c("born", "dead_current"),too_few = "align_start") %>% 
   mutate(dead_current = case_when(is.na(dead_current) ~ "2026", TRUE ~ dead_current)) %>%
   mutate(across(c(born,dead_current), as.numeric)) %>% 
-  mutate(age = dead_current - born)
+  mutate(age = dead_current - born) %>% 
+  mutate(age_at_POTY= year - born)
 
 v1_under30 %>% 
-  filter(age <= 30)
+  filter(age_at_POTY <= 30)
