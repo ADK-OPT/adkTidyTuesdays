@@ -67,3 +67,16 @@ cor.test(health$HL_FCL_HOS_2024,health$HL_FCL_PHA_2024)
 ## Number of hospitals and phramacies per capita 2025
 ggplot(health, aes(x=HL_FPC_HOS_2025,y=HL_FPC_PHA_2025))+
   geom_point()
+
+ggplot(health, aes(x=HL_FPC_HOS_2025))+
+  geom_histogram()
+ggplot(health, aes(x=HL_FPC_HOS_2025))+
+  geom_boxplot()
+boxplot.stats(health$HL_FPC_HOS_2025)$out
+
+library(rstatix)
+
+identify_outliers(
+  data = health,
+  variable = "HL_FPC_HOS_2025"
+)
