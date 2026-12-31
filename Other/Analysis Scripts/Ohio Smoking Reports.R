@@ -86,4 +86,4 @@ gt_complaint_county <- complaint_county_counts_table %>%
   cols_width(COUNTY ~ px(100),
              count ~ px(90))
 
-gtsave(filename = "Smoking Complaints by Year Table.png",data = gt_complaint_county,path = "Other/Output/Ohio Smoking Reports Outputs")
+gtsave(filename = "Smoking Complaints by County Table.png",data = gt_complaint_county,path = "Other/Output/Ohio Smoking Reports Outputs")
