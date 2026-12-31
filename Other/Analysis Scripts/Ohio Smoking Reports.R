@@ -1,5 +1,7 @@
 library(tidyverse)
 library(scales)
+library(gt)
+library(gtExtras)
 
 # Ohio workplace smoking reports
 # Source: Data Ohio
@@ -18,12 +20,14 @@ Smoking_complaints_v2 <-Smoking_complaints %>%
 ggplot(Smoking_complaints_v2,aes(x=year))+
   geom_bar(fill="darkblue")+
   scale_y_continuous(labels = label_number(scale_cut = cut_short_scale()))+
-  labs(x="Year",y="Complaints",title = "Ohio Workplace Smoking Complaints")+
+  labs(x="Year",y="Complaints",title = "Ohio Workplace Smoking Complaints",subtitle = "Complaints as of 12/31/2026",caption = "Source: Data.Ohio.gov")+
   theme_bw()+
   theme(axis.text.x = element_text(angle = 45),
         panel.grid = element_blank(),
         panel.border = element_blank(),
-        plot.title = element_text(hjust = 0.5))
+        plot.title = element_text(hjust = 0.5),
+      plot.subtitle = element_text(hjust = 0.5))
+ggsave(filename = "Smoking Complaints by Year.png",plot = last_plot(),path = "Other/Output/Ohio Smoking Reports Outputs")
 
 table(Smoking_complaints_v2$year)
 complaint_counts_table <- Smoking_complaints_v2 %>% 
@@ -31,7 +35,16 @@ complaint_counts_table <- Smoking_complaints_v2 %>%
   summarise(count= n()) %>% 
   arrange(desc(count))
 
+year_table_count <- complaint_counts_table %>% 
+  arrange(year) %>% 
+  gt() %>% 
+  tab_header("Workplace Smoking Complaints by Year") %>% 
+  cols_width(count ~ px(90),
+            year ~ px(90)) %>% 
+  fmt_number(columns = count, decimals = 0) %>% 
+  cols_label(year= "Year", count="Complaints")
 
+gtsave(filename = "Smoking Complaints by Year Table.png",data = year_table_count,path = "Other/Output/Ohio Smoking Reports Outputs")
 
 
 # Question 2
@@ -44,9 +57,33 @@ complaint_county_counts_table <- Smoking_complaints_v2 %>%
 
 ggplot(Smoking_complaints_v2 %>% filter(COUNTY != is.na(COUNTY)), aes(x=fct_infreq(COUNTY)))+
   geom_bar(fill="darkblue")+
+  scale_y_continuous(n.breaks=10,
+                      labels = label_comma())+
   theme_bw()+
-  labs(x="County",y="Reported Counts",title = "Smoking Complaints by County")+
+  labs(x="County",y="Reported Counts",title = "Smoking Complaints by County",subtitle = "Data as of 12/31/2026",caption = "Source: Data Ohio")+
   theme(axis.text.x = element_text(angle = 90),
         panel.grid = element_blank(),
         panel.border = element_blank(),
-        plot.title = element_text(hjust = 0.5))
+        plot.title = element_text(hjust = 0.5),
+        plot.subtitle = element_text(hjust = 0.5))
+ggsave(filename = "Smoking Complaints by County Plot.png",plot = last_plot(),path = "Other/Output/Ohio Smoking Reports Outputs")
+
+
+gt_complaint_county <- complaint_county_counts_table %>% 
+  filter(COUNTY != is.na(COUNTY)) %>% 
+  mutate(COUNTY=str_to_title(string = COUNTY,locale = "en"),
+        odd_row = row_number() %% 2 == 1) %>% 
+  gt() %>% 
+  gt::cols_label(COUNTY=md("**County**"),count=md("**Complaints**")) %>% 
+  fmt_number(columns = count,decimals = 0,sep_mark = ",") %>% 
+  tab_style(
+    style = cell_fill(color = "lightblue"),
+    locations = cells_body(rows = odd_row)
+  ) %>% 
+  cols_hide(columns = odd_row)  %>% 
+  tab_source_note(source_note = "Source: Data.Ohio.gov as of 12/31/2026") %>% 
+  tab_header(title = "Total Workplace Smoking Complaints by County") %>% 
+  cols_width(COUNTY ~ px(100),
+             count ~ px(90))
+
+gtsave(filename = "Smoking Complaints by Year Table.png",data = gt_complaint_county,path = "Other/Output/Ohio Smoking Reports Outputs")
