@@ -87,3 +87,16 @@ gt_complaint_county <- complaint_county_counts_table %>%
              count ~ px(90))
 
 gtsave(filename = "Smoking Complaints by County Table.png",data = gt_complaint_county,path = "Other/Output/Ohio Smoking Reports Outputs")
+
+
+# Question 3
+# Are there any places with more than one complaint?
+
+Smoking_complaints_v2 %>% 
+  group_by(ADDRESS1) %>% 
+  summarise(count = n(),across(everything(), first)) %>% 
+  arrange(desc(count))
+
+Smoking_complaints_v2 %>% 
+  mutate(address_occurances = n(), .by = ADDRESS1) %>% 
+  mutate(busName_occurances = n(), .by = BUSINESS_NAME) %>% view()
