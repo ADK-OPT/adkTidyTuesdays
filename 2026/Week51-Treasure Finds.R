@@ -24,3 +24,6 @@ ggplot(treasure,aes(x=Year,y=n))+
 
 # Question 3
 ## Which areas are increasing in finds and which are decreasing?
+ggplot(treasure,aes(x=Year,y=n))+
+  geom_col()+
+  facet_wrap(vars(Area))
